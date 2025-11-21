@@ -3,7 +3,7 @@ const isLocalhost = window.location.hostname === 'localhost' || window.location.
 const config = {
   API_BASE_URL: isLocalhost 
     ? 'http://127.0.0.1:9090' 
-    : 'https://cmvp-api-v1.onrender.com',
+    : 'https://server1.prolianceltd.com',
 
   WEB_PAGE__URL: isLocalhost 
     ? 'http://localhost:5173' 
