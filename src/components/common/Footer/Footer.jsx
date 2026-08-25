@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import {
   Box, Container, Typography, Grid, Stack, IconButton, Link, Divider, Button
 } from '@mui/material';
@@ -124,6 +125,8 @@ const Footer = () => {
                 Get Started
               </Typography>
               <Button 
+                component={RouterLink}
+                to="/request-demo"
                 variant="contained" 
                 color="primary" 
                 sx={{ 

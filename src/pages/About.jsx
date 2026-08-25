@@ -1,420 +1,148 @@
 import React from 'react';
-import { 
-  Box, 
-  Container, 
-  Typography, 
-  Grid, 
-  Card, 
-  CardContent, 
-  Avatar,
-  useTheme,
-  useMediaQuery, 
+import { Link } from 'react-router-dom';
+import {
+  Box,
   Button,
+  Container,
+  Grid,
   Stack,
-  Divider
+  Typography,
+  useMediaQuery,
+  useTheme
 } from '@mui/material';
 import {
-  Groups as TeamIcon,
-  Bolt as MissionIcon,
-  History as HistoryIcon,
-  Public as ReachIcon,
-  EmojiEvents as ValuesIcon,
-  CheckCircle as CheckIcon,
-  ThumbUp as SatisfactionIcon
+  ArrowForward as ArrowIcon,
+  BarChart as ManageIcon,
+  Code as CodeIcon,
+  Devices as LearnIcon,
+  Layers as CreateIcon,
+  Lock as LockIcon,
+  PlayCircleOutline as PlayIcon
 } from '@mui/icons-material';
 
 const About = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const isTablet = useMediaQuery(theme.breakpoints.down('md'));
 
-  // Feature cards data
-  const features = [
+  const workflow = [
     {
-      icon: <MissionIcon fontSize="large" color="primary" />,
-      title: "Our Mission",
-      description: "To revolutionize the rental industry with a seamless, trustworthy platform connecting people with quality items and services.",
-      color: theme.palette.primary.main
+      number: '01',
+      icon: <CreateIcon />,
+      title: 'Create',
+      description: 'Build engaging courses from video lectures, text resources, and interactive quizzes. Drag, drop, and publish without writing code.'
     },
     {
-      icon: <ValuesIcon fontSize="large" color="secondary" />,
-      title: "Our Values",
-      description: "Integrity, innovation, and customer satisfaction drive everything we do.",
-      color: theme.palette.secondary.main
+      number: '02',
+      icon: <ManageIcon />,
+      title: 'Manage',
+      description: 'See class averages, submission rates, and individual progress in a live gradebook built for timely intervention.'
     },
     {
-      icon: <HistoryIcon fontSize="large" sx={{ color: theme.palette.success.main }} />,
-      title: "Our Story",
-      description: "Founded in 2023 with a simple vision: make renting as easy as online shopping.",
-      color: theme.palette.success.main
-    },
-    {
-      icon: <ReachIcon fontSize="large" sx={{ color: theme.palette.info.main }} />,
-      title: "Our Reach",
-      description: "Serving customers globally with plans for continuous expansion.",
-      color: theme.palette.info.main
+      number: '03',
+      icon: <LearnIcon />,
+      title: 'Learn',
+      description: 'Move from phone to tablet to desktop without losing your place. A responsive experience keeps learning close.'
     }
-  ];
-
-  // Team members data
-  const teamMembers = [
-    {
-      name: "Alex Johnson",
-      role: "CEO & Founder",
-      avatar: "/assets/team/alex.jpg",
-      bio: "Visionary leader with 10+ years in tech startups"
-    },
-    {
-      name: "Sarah Williams",
-      role: "CTO",
-      avatar: "/assets/team/sarah.jpg",
-      bio: "Tech innovator specializing in scalable platforms"
-    },
-    {
-      name: "Michael Chen",
-      role: "Head of Product",
-      avatar: "/assets/team/michael.jpg",
-      bio: "User experience expert and product strategist"
-    },
-    {
-      name: "Emily Davis",
-      role: "Marketing Director",
-      avatar: "/assets/team/emily.jpg",
-      bio: "Brand builder with a passion for community"
-    }
-  ];
-
-  // Stats data
-  const stats = [
-    { value: "10K+", label: "Happy Customers", icon: <TeamIcon /> },
-    { value: "5K+", label: "Items Listed", icon: <CheckIcon /> },
-    { value: "50+", label: "Cities Served", icon: <ReachIcon /> },
-    { value: "99%", label: "Satisfaction", icon: <SatisfactionIcon /> }
   ];
 
   return (
-    <Box sx={{ 
-      py: { xs: 4, md: 8 },
-      backgroundColor: theme.palette.background.default
-    }}>
-      <Container maxWidth="xl">
-        {/* Hero Section */}
-        <Box sx={{ 
-          textAlign: 'center', 
-          mb: { xs: 6, md: 10 },
-          py: { xs: 4, md: 8 },
-          px: { xs: 2, md: 4 },
-          borderRadius: 4,
-          background: `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 100%)`,
-          color: 'white',
-          boxShadow: 3,
-          position: 'relative',
-          overflow: 'hidden',
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'url(/assets/about-pattern.svg) center/cover',
-            opacity: 0.1
-          }
-        }}>
-          <Typography 
-            variant={isMobile ? "h3" : "h2"} 
-            component="h1" 
-            gutterBottom
-            sx={{ 
-              fontWeight: 800,
-              position: 'relative',
-              mb: 3
-            }}
-          >
-            About Our Platform
-          </Typography>
-          <Typography 
-            variant={isMobile ? "h6" : "h5"} 
-            component="p"
-            sx={{ 
-              maxWidth: '800px',
-              mx: 'auto',
-              position: 'relative'
-            }}
-          >
-            We're transforming how people access the things they need through our trusted rental marketplace
-          </Typography>
+    <Box sx={{ backgroundColor: '#101820', color: '#f6f2e9', overflow: 'hidden' }}>
+      <Container maxWidth="lg">
+        <Box component="section" sx={{ py: { xs: 7, md: 12 } }}>
+          <Grid container spacing={{ xs: 5, md: 10 }} alignItems="center">
+            <Grid item xs={12} md={7}>
+              <Typography variant="overline" sx={{ color: '#f1b24a', fontWeight: 700, letterSpacing: '0.18em' }}>
+                COMPLETE / LMS
+              </Typography>
+              <Typography component="h1" variant={isMobile ? 'h3' : 'h1'} sx={{ maxWidth: 760, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 0.98, mt: 2, mb: 3 }}>
+                Education, engineered for the digital age.
+              </Typography>
+              <Typography variant="h6" sx={{ maxWidth: 650, color: '#b4c0c3', fontWeight: 400, lineHeight: 1.6, mb: 4 }}>
+                Our Learning Management System streamlines the educational journey from enrollment to graduation. Django brings the security; React brings the speed.
+              </Typography>
+              <Stack direction={isMobile ? 'column' : 'row'} spacing={2} alignItems={isMobile ? 'stretch' : 'center'}>
+                <Button component={Link} to="/signup" variant="contained" endIcon={<ArrowIcon />} sx={{ backgroundColor: '#f1b24a', color: '#101820', borderRadius: 0, px: 3, py: 1.5, fontWeight: 700, boxShadow: 'none', '&:hover': { backgroundColor: '#ffc765', boxShadow: 'none' } }}>
+                  Enter the platform
+                </Button>
+                <Button component={Link} to="/contact" variant="text" sx={{ color: '#f6f2e9', justifyContent: isMobile ? 'flex-start' : 'center' }}>
+                  Talk to the team <ArrowIcon sx={{ ml: 1, fontSize: 18 }} />
+                </Button>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={5}>
+              <Box sx={{ border: '1px solid #35444a', backgroundColor: '#17242b', minHeight: { xs: 285, md: 390 }, p: { xs: 3, md: 4 }, position: 'relative' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', color: '#91a2a5', mb: 5 }}>
+                  <Typography variant="caption" sx={{ letterSpacing: '0.12em' }}>SYSTEM STATUS</Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: '#74c69d' }}><Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#74c69d' }} /> LIVE</Box>
+                </Box>
+                <Typography sx={{ fontFamily: 'monospace', color: '#f1b24a', fontSize: 14, mb: 1 }}>learning_os / overview</Typography>
+                <Typography variant="h4" sx={{ fontWeight: 700, mb: 4 }}>One system.<br />Every next step.</Typography>
+                <Box sx={{ borderTop: '1px solid #35444a', pt: 2, display: 'flex', justifyContent: 'space-between' }}>
+                  <Typography variant="caption" sx={{ color: '#91a2a5' }}>ENROLLMENT -&gt; GRADUATION</Typography>
+                  <PlayIcon sx={{ color: '#f1b24a' }} />
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
         </Box>
 
-        {/* Features Section */}
-        <Box sx={{ mb: { xs: 6, md: 10 } }}>
-          <Typography 
-            variant="h4" 
-            component="h2" 
-            gutterBottom 
-            sx={{ 
-              textAlign: 'center', 
-              mb: { xs: 4, md: 6 },
-              fontWeight: 700,
-              color: theme.palette.text.primary
-            }}
-          >
-            Why We Stand Out
-          </Typography>
+        <Box component="section" sx={{ borderTop: '1px solid #35444a', borderBottom: '1px solid #35444a', py: { xs: 6, md: 9 } }}>
+          <Typography variant="overline" sx={{ color: '#f1b24a', fontWeight: 700, letterSpacing: '0.16em' }}>THE CORE WORKFLOW</Typography>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 700, mb: 5, mt: 1, maxWidth: 560 }}>From first draft to lasting progress.</Typography>
           <Grid container spacing={4}>
-            {features.map((feature, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
-                <Card sx={{ 
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  transition: 'all 0.3s ease',
-                  borderLeft: `4px solid ${feature.color}`,
-                  '&:hover': {
-                    transform: 'translateY(-8px)',
-                    boxShadow: 6
-                  }
-                }}>
-                  <CardContent sx={{ 
-                    flexGrow: 1,
-                    textAlign: 'center',
-                    py: 4,
-                    px: 3
-                  }}>
-                    <Box sx={{ 
-                      mb: 3,
-                      display: 'inline-flex',
-                      p: 2,
-                      borderRadius: '50%',
-                      backgroundColor: `${feature.color}20`
-                    }}>
-                      {feature.icon}
-                    </Box>
-                    <Typography 
-                      variant="h6" 
-                      component="h3" 
-                      gutterBottom
-                      sx={{ 
-                        fontWeight: 700,
-                        color: feature.color
-                      }}
-                    >
-                      {feature.title}
-                    </Typography>
-                    <Typography variant="body1" color="text.secondary">
-                      {feature.description}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </Box>
-
-        {/* Stats Section */}
-        <Box sx={{ 
-          mb: { xs: 6, md: 10 },
-          py: { xs: 4, md: 6 },
-          px: { xs: 2, md: 4 },
-          borderRadius: 4,
-          backgroundColor: theme.palette.background.paper,
-          boxShadow: 1
-        }}>
-          <Grid container spacing={4} alignItems="center">
-            {stats.map((stat, index) => (
-              <React.Fragment key={index}>
-                <Grid item xs={6} sm={3}>
-                  <Box sx={{ 
-                    textAlign: 'center',
-                    p: 2
-                  }}>
-                    <Typography 
-                      variant="h3" 
-                      component="div" 
-                      sx={{ 
-                        fontWeight: 800,
-                        mb: 1,
-                        color: theme.palette.primary.main,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 1
-                      }}
-                    >
-                      {stat.icon}
-                      {stat.value}
-                    </Typography>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
-                      {stat.label}
-                    </Typography>
+            {workflow.map((step) => (
+              <Grid item xs={12} md={4} key={step.title}>
+                <Box sx={{ borderTop: '2px solid #f1b24a', pt: 2, height: '100%' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#f1b24a', mb: 3 }}>
+                    <Typography sx={{ fontFamily: 'monospace', fontSize: 13 }}>{step.number}</Typography>
+                    {step.icon}
                   </Box>
-                </Grid>
-                {index < stats.length - 1 && !isMobile && (
-                  <Grid item xs={12} sm="auto" sx={{ display: { xs: 'none', sm: 'block' } }}>
-                    <Divider orientation="vertical" flexItem sx={{ height: '60px', mx: 'auto' }} />
-                  </Grid>
-                )}
-              </React.Fragment>
-            ))}
-          </Grid>
-        </Box>
-
-        {/* Team Section */}
-        <Box sx={{ mb: { xs: 6, md: 10 } }}>
-          <Typography 
-            variant="h4" 
-            component="h2" 
-            gutterBottom 
-            sx={{ 
-              textAlign: 'center', 
-              mb: { xs: 4, md: 6 },
-              fontWeight: 700
-            }}
-          >
-            Meet The Team
-          </Typography>
-          <Grid container spacing={4} justifyContent="center">
-            {teamMembers.map((member, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
-                <Card sx={{ 
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  textAlign: 'center',
-                  p: 3,
-                  border: 'none',
-                  boxShadow: 3,
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    transform: 'scale(1.03)',
-                    boxShadow: 6
-                  }
-                }}>
-                  <Avatar
-                    alt={member.name}
-                    src={member.avatar}
-                    sx={{ 
-                      width: 140, 
-                      height: 140,
-                      mb: 3,
-                      border: `4px solid ${theme.palette.primary.light}`,
-                      boxShadow: 3
-                    }}
-                  />
-                  <CardContent>
-                    <Typography 
-                      variant="h6" 
-                      component="h3"
-                      sx={{ 
-                        fontWeight: 700,
-                        mb: 1
-                      }}
-                    >
-                      {member.name}
-                    </Typography>
-                    <Typography 
-                      variant="subtitle1" 
-                      color="primary"
-                      sx={{ 
-                        mb: 2,
-                        fontWeight: 600
-                      }}
-                    >
-                      {member.role}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {member.bio}
-                    </Typography>
-                  </CardContent>
-                </Card>
+                  <Box>
+                    <Typography variant="h5" component="h3" sx={{ fontWeight: 700, mb: 1 }}>{step.title}</Typography>
+                    <Typography sx={{ color: '#b4c0c3', lineHeight: 1.7 }}>{step.description}</Typography>
+                  </Box>
+                </Box>
               </Grid>
             ))}
           </Grid>
         </Box>
 
-        {/* CTA Section */}
-        <Box sx={{ 
-          py: { xs: 6, md: 8 },
-          px: { xs: 3, md: 6 },
-          borderRadius: 4,
-          textAlign: 'center',
-          background: `linear-gradient(135deg, ${theme.palette.secondary.dark} 0%, ${theme.palette.primary.dark} 100%)`,
-          color: 'white',
-          position: 'relative',
-          overflow: 'hidden',
-          boxShadow: 3
-        }}>
-          <Box sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-            zIndex: 1
-          }} />
-          <Box sx={{ position: 'relative', zIndex: 2 }}>
-            <Typography 
-              variant={isMobile ? "h4" : "h3"} 
-              component="h2" 
-              gutterBottom
-              sx={{ 
-                fontWeight: 800,
-                mb: 3
-              }}
-            >
-              Ready to Join Our Community?
-            </Typography>
-            <Typography 
-              variant={isMobile ? "h6" : "h5"} 
-              component="p" 
-              sx={{ 
-                mb: 4,
-                maxWidth: '700px',
-                mx: 'auto'
-              }}
-            >
-              Whether you're looking to rent items or list your own, we've got you covered.
-            </Typography>
-            <Stack 
-              direction={isMobile ? "column" : "row"} 
-              spacing={2} 
-              justifyContent="center"
-            >
-              <Button 
-                variant="contained" 
-                color="inherit" 
-                size="large"
-                sx={{ 
-                  color: theme.palette.primary.dark,
-                  fontWeight: 700,
-                  px: 4,
-                  '&:hover': {
-                    backgroundColor: 'white'
-                  }
-                }}
-              >
-                Sign Up Now
+        <Box component="section" sx={{ py: { xs: 7, md: 10 } }}>
+          <Grid container spacing={{ xs: 5, md: 10 }} alignItems="center">
+            <Grid item xs={12} md={6}>
+              <Typography variant="overline" sx={{ color: '#f1b24a', fontWeight: 700, letterSpacing: '0.16em' }}>BUILT DIFFERENT</Typography>
+              <Typography component="h2" variant="h4" sx={{ fontWeight: 700, mt: 1, mb: 2 }}>A secure backbone. A remarkably fast face.</Typography>
+              <Typography sx={{ color: '#b4c0c3', lineHeight: 1.8 }}>
+                We chose Django Rest Framework for the backbone, handling complex user roles, secure JWT authentication, and heavy data processing. We chose React for the face, delivering an interactive UI that updates in real time without constant page refreshes.
+              </Typography>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Stack spacing={2}>
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', border: '1px solid #35444a', p: 2.5, backgroundColor: '#17242b' }}>
+                  <LockIcon sx={{ color: '#74c69d' }} />
+                  <Box><Typography sx={{ fontWeight: 700 }}>Django REST Framework</Typography><Typography variant="body2" sx={{ color: '#91a2a5' }}>Roles, auth, and reliable data</Typography></Box>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', border: '1px solid #35444a', p: 2.5, backgroundColor: '#17242b' }}>
+                  <CodeIcon sx={{ color: '#f1b24a' }} />
+                  <Box><Typography sx={{ fontWeight: 700 }}>React architecture</Typography><Typography variant="body2" sx={{ color: '#91a2a5' }}>Responsive, interactive, and live</Typography></Box>
+                </Box>
+              </Stack>
+            </Grid>
+          </Grid>
+        </Box>
+
+        <Box component="section" sx={{ backgroundColor: '#f1b24a', color: '#101820', px: { xs: 3, md: 6 }, py: { xs: 5, md: 6 }, mb: { xs: 6, md: 10 } }}>
+          <Grid container spacing={3} alignItems="center" justifyContent="space-between">
+            <Grid item xs={12} md={8}>
+              <Typography component="h2" variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Accessible. Measurable. Effective.</Typography>
+              <Typography sx={{ color: 'rgba(16,24,32,0.72)', lineHeight: 1.6 }}>An ecosystem that adapts to modern learning habits.</Typography>
+            </Grid>
+            <Grid item xs={12} md="auto">
+              <Button component={Link} to="/signup" variant="contained" endIcon={<ArrowIcon />} sx={{ backgroundColor: '#101820', color: '#f6f2e9', borderRadius: 0, px: 3, py: 1.4, boxShadow: 'none', '&:hover': { backgroundColor: '#263943', boxShadow: 'none' } }}>
+                Start building
               </Button>
-              <Button 
-                variant="outlined" 
-                color="inherit" 
-                size="large"
-                sx={{ 
-                  borderWidth: 2,
-                  fontWeight: 700,
-                  px: 4,
-                  '&:hover': {
-                    borderWidth: 2,
-                    backgroundColor: 'rgba(255,255,255,0.1)'
-                  }
-                }}
-              >
-                Learn More
-              </Button>
-            </Stack>
-          </Box>
+            </Grid>
+          </Grid>
         </Box>
       </Container>
     </Box>
