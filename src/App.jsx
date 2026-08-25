@@ -12,6 +12,7 @@ import './App.css';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import RequestDemo from './pages/RequestDemo';
 import Pricing from './pages/Pricing';
 import Features from './pages/Features';
 import Login from './pages/Login';
@@ -77,6 +78,7 @@ function AppWrapper() {
                 <Route path="/about" element={<About />} />
                 <Route path="/tenant-create" element={<TenantAdmin />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/request-demo" element={<RequestDemo />} />
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/features" element={<Features theme={theme} />} />
                 <Route path="/login" element={<Login />} />
